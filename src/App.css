@@ -40,3 +40,8 @@
 .read-the-docs {
   color: #888;
 }
+
+.displayCard{
+  display: flex;
+  gap: 11px;
+}

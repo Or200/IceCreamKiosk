@@ -2,35 +2,32 @@ import { useState } from "react";
 import "./FlavorList.css";
 
 const FlavorList = () => {
-    const [flavorList, setFlavorList] = useState( { 0:{
-      name: "Vanilla",
-      isSoldOut: false,
-      scoopsSelected: 0,
-      scoopLimit: 10,
-      showOnlyAvailable: true,
-    },1:{
-      name: "Chocolate",
-      isSoldOut: false,
-      scoopsSelected: 0,
-      scoopLimit: 10,
-      showOnlyAvailable: true,
-    }, 2:{
-      name: "grape",
-      isSoldOut: false,
-      scoopsSelected: 0,
-      scoopLimit: 10,
-      showOnlyAvailable: true,
-    },}
-  );
-  return (
-    <div>
-      {[flavorList[0], flavorList[1], flavorList[2]].map((flavor) => (
-        <div>
-          {flavor.name} <br/>
-          <div className="button" onClick={() => setFlavorList()}>-</div>{flavor.scoopsSelected}<div className="button">+</div> <br/>
+  const [flavorList, setFlavorList] = useState([
+    { name: "Vanilla", isSoldOut: false, scoopsSelected: 0, scoopLimit: 10 },
+    { name: "Chocolate", isSoldOut: false, scoopsSelected: 0, scoopLimit: 10 },
+    { name: "Grape", isSoldOut: false, scoopsSelected: 0, scoopLimit: 10 },
+  ]);
 
-          <br/><br/>
-          
+  const updateScoops = (index, delta) => {
+    setFlavorList(prev =>
+      prev.map((f, i) =>
+        i === index
+          ? { ...f, scoopsSelected: Math.max(0, Math.min(f.scoopLimit, f.scoopsSelected + delta)) }
+          : f
+      )
+    );
+  };
+
+  return (
+    <div className="flavorListContainer">
+      {flavorList.map((flavor, index) => (
+        <div className="flavorCard" key={flavor.name}>
+          <h3>{flavor.name}</h3>
+          <div className="controls">
+            <div className="button" onClick={() => updateScoops(index, -1)}>-</div>
+            <span className="scoopsCount">{flavor.scoopsSelected}</span>
+            <div className="button" onClick={() => updateScoops(index, 1)}>+</div>
+          </div>
         </div>
       ))}
     </div>

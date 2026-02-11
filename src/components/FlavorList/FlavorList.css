@@ -1,3 +1,7 @@
 .button{
     background-color: rgba(235, 235, 80, 0.637);
 }
+
+.flavorCard{
+    border: 2px solid black;
+}

@@ -1,7 +1,18 @@
-flavorList : {
-        name: "Vanilla",
-        isSoldOut: false,
-        scoopsSelected: 0,
-        scoopLimit: 10,
-        showOnlyAvailable: true
+{
+  "flavorList": {
+    "1": {
+      "name": "Vanilla",
+      "isSoldOut": false,
+      "scoopsSelected": 0,
+      "scoopLimit": 10,
+      "showOnlyAvailable": true
+    },
+    "2": {
+      "name": "Chocolate",
+      "isSoldOut": false,
+      "scoopsSelected": 0,
+      "scoopLimit": 10,
+      "showOnlyAvailable": true
     }
+  }
+}
