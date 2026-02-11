@@ -1,0 +1,7 @@
+flavorList : {
+        name: "Vanilla",
+        isSoldOut: false,
+        scoopsSelected: 0,
+        scoopLimit: 10,
+        showOnlyAvailable: true
+    }
